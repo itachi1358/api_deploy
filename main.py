@@ -4,9 +4,9 @@ import os
 import uuid
 
 # Import your refactored functions
-from repo.pre_processing import preprocess_image_logic
-from repo.work import process_plot_layout
-from repo.filter import filter_json_logic
+from pre_processing import preprocess_image_logic
+from work import process_plot_layout
+from filter import filter_json_logic
 
 app = FastAPI()
 @app.get("/")
@@ -49,4 +49,5 @@ async def extract_plots(file: UploadFile = File(...)):
 
 if __name__ == "__main__":
     import uvicorn
+
     uvicorn.run(app, host="0.0.0.0", port=8000)
